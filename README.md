@@ -6,6 +6,8 @@ A 19-quarter reconciliation of official SEC filings that tracks TSMC leading-edg
 
 **Repository:** [github.com/Edatum/semiconductor-supply-chain-risk](https://github.com/Edatum/semiconductor-supply-chain-risk)
 
+[View Visual Case Study in Notion](https://eduardosafe.notion.site/Semiconductor-Supply-Chain-Foundry-Yield-to-Ship-Risk-Analytics-Qualcomm-QCT-TSMC-443713db3510817288e7d2c43c0a899e) · [Full EdoAnalytics Portfolio](https://eduardosafe.notion.site/Portfolio-Eduardo-Santos-Flores-43a713db3510814eb1dae7df923ae284)
+
 ---
 
 ## Headline KPIs
@@ -133,4 +135,4 @@ QUALCOMM Incorporated and Taiwan Semiconductor Manufacturing Company filings pub
 
 ---
 
-**Eduardo Santos Flores** · EdoAnalytics · [LinkedIn](https://www.linkedin.com/in/biengineer) · [GitHub repository](https://github.com/Edatum/semiconductor-supply-chain-risk)
+**Eduardo Santos Flores** · EdoAnalytics · [LinkedIn](https://www.linkedin.com/in/biengineer) · [GitHub repository](https://github.com/Edatum/semiconductor-supply-chain-risk) · [Notion Portfolio](https://eduardosafe.notion.site/Portfolio-Eduardo-Santos-Flores-43a713db3510814eb1dae7df923ae284)
