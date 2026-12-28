@@ -1,0 +1,124 @@
+{
+  "qct_extra": {
+    "2026-09-27": {
+      "form": "10-K",
+      "accn": "000080432826000128",
+      "qct": null
+    },
+    "2026-06-28": {
+      "form": "10-Q",
+      "accn": "000080432826000086",
+      "qct": null
+    },
+    "2026-03-29": {
+      "form": "10-Q",
+      "accn": "000080432826000061",
+      "qct": null
+    },
+    "2025-12-28": {
+      "form": "10-Q",
+      "accn": "000080432826000017",
+      "qct": null
+    },
+    "2025-09-28": {
+      "form": "10-K",
+      "accn": "000080432825000085",
+      "qct": null
+    },
+    "2023-06-25": {
+      "form": "10-Q",
+      "accn": "000080432823000043",
+      "qct": null
+    }
+  },
+  "tsmc_22_23": {
+    "Q4 2023": {
+      "file": "a4q24e_withguidancexfinal.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617924000005/a4q24e_withguidancexfinal.htm",
+      "usd_b": 18.0,
+      "gm": 53.0,
+      "n3": 15,
+      "n5": 35,
+      "n7": 17,
+      "adv": 67,
+      "snip": " net profit margin was 38.2%. In the fourth quarter, shipments of 3-nanometer accounted for 15% of total wafer revenue; 5-nanometer accounted for 35%; 7-nanometer accounted for 17%. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for 67% of total wafer revenue. \u201c Our fourth quarter business was supported by the continued strong ramp of ou"
+    },
+    "Q3 2023": {
+      "file": "a3q23e_withguidancexfinal.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617923000014/a3q23e_withguidancexfinal.htm",
+      "usd_b": 18.8,
+      "gm": 54.3,
+      "n3": 6,
+      "n5": 37,
+      "n7": 16,
+      "adv": 59,
+      "snip": "nd net profit margin was 38.6%. In the third quarter, shipments of 3-nanometer accounted for 6% of total wafer revenue; 5-nanometer accounted for 37%; 7-nanometer accounted for 16%. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for 59% of total wafer revenue. \u201cOur third quarter business was supported by the strong ramp of our industry-l"
+    },
+    "Q2 2023": {
+      "file": "a2q23e_withguidancexfinalx.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828023025146/a2q23e_withguidancexfinalx.htm",
+      "usd_b": 16.7,
+      "gm": 54.1,
+      "n3": 0,
+      "n5": 30,
+      "n7": 53,
+      "adv": 53,
+      "snip": "the quarter was 54.1%, operating margin was 42.0%, and net profit margin was 37.8%. In the second quarter, shipments of 5-nanometer accounted for 30% of total wafer revenue; 7- nanometer accounted for 23%. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for 53% of total wafer revenue. \u201cOur second quarter business was impacted by the overa"
+    },
+    "Q1 2023": {
+      "file": "a1q23e_withguidancexfinal.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000162828023012121/a1q23e_withguidancexfinal.htm",
+      "usd_b": 15.2,
+      "gm": 56.3,
+      "n3": 0,
+      "n5": 31,
+      "n7": 20,
+      "adv": 51,
+      "snip": " the quarter was 56.3%, operating margin was 45.5%, and net profit margin was 40.7%. In the first quarter, shipments of 5-nanometer accounted for 31% of total wafer revenue; 7-nanometer accounted for 20%. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for 51% of total wafer revenue. \u201c Our first quarter business was impacted by weakening "
+    },
+    "Q4 2022": {
+      "file": "tsm-ex991_38.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000156459023000363/tsm-ex991_38.htm",
+      "usd_b": 16.7,
+      "gm": 62.2,
+      "n3": 0,
+      "n5": 32,
+      "n7": 22,
+      "adv": 54,
+      "snip": "the quarter was 62.2%, operating margin was 52.0%, and net profit margin was 47.3%. In the fourth quarter, shipments of 5-nanometer accounted for 32% of total wafer revenue; 7-nanometer accounted for 22%. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for 54% of total wafer revenue. \u201cOur fourth quarter business was dampened by end market"
+    },
+    "Q3 2022": {
+      "file": "tsm-ex991_104.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022034145/tsm-ex991_104.htm",
+      "usd_b": 19.9,
+      "gm": 60.4,
+      "n3": 0,
+      "n5": 28,
+      "n7": 26,
+      "adv": 54,
+      "snip": " the quarter was 60.4%, operating margin was 50.6%, and net profit margin was 45.8%. In the third quarter, shipments of 5-nanometer accounted for 28% of total wafer revenue; 7-nanometer accounted for 26%. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for 54% of total wafer revenue. \u201cOur third quarter business was supported by strong dem"
+    },
+    "Q2 2022": {
+      "file": "tsm-ex991_6.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022025726/tsm-ex991_6.htm",
+      "usd_b": 19.8,
+      "gm": 59.1,
+      "n3": 0,
+      "n5": 21,
+      "n7": 30,
+      "adv": 51,
+      "snip": "the quarter was 59.1%, operating margin was 49.1%, and net profit margin was 44.4%. In the second quarter, shipments of 5-nanometer accounted for 21% of total wafer revenue; 7-nanometer accounted for 30%. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for 51% of total wafer revenue. \u201cOur second quarter business was supported by HPC, IoT "
+    },
+    "Q1 2022": {
+      "file": "tsm-ex991_6.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1046179/000156459022014381/tsm-ex991_6.htm",
+      "usd_b": 17.6,
+      "gm": 55.6,
+      "n3": 0,
+      "n5": 20,
+      "n7": 30,
+      "adv": 50,
+      "snip": " the quarter was 55.6%, operating margin was 45.6%, and net profit margin was 41.3%. In the first quarter, shipments of 5-nanometer accounted for 20% of total wafer revenue; 7-nanometer accounted for 30%. Advanced technologies, defined as 7-nanometer and more advanced technologies, accounted for 50% of total wafer revenue. \u201cOur first quarter business was supported by strong HPC"
+    }
+  }
+}

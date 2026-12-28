@@ -1,0 +1,13 @@
+# Core analysis (analyze_supply_chain.py and semiconductor_supply_chain_analytics.ipynb)
+numpy
+pandas
+matplotlib
+
+# SEC filing extraction scripts
+beautifulsoup4
+
+# Notebook build and presentation build
+nbformat
+python-pptx
+jupyter
+ipython
