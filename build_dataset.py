@@ -117,6 +117,8 @@ for rdate, form, accn in filings:
             ctx = "qct"
         elif "qct" in first and "handset" in first:
             ctx = "handsets"
+        elif "qct" in first and "rffe" in first:
+            ctx = "rffe"
         elif "qct" in first and "automotive" in first:
             ctx = "automotive"
         elif "qct" in first and ("iot" in first or "internet of things" in first):
@@ -142,7 +144,7 @@ for ym, d in sorted(qct_raw.items()):
         yr = int(ym[:4])
         q1k, q2k, q3k = f"{yr-1}-12", f"{yr}-03", f"{yr}-06"
         row = {"form": "10-K(Q4)", "rdate": d["rdate"]}
-        for k in ("qct", "handsets", "automotive", "iot"):
+        for k in ("qct", "handsets", "rffe", "automotive", "iot"):
             if k in d and q1k in qct_raw and q2k in qct_raw and q3k in qct_raw:
                 row[k] = round(d[k] - (qct_raw[q1k].get(k,0) + qct_raw[q2k].get(k,0) + qct_raw[q3k].get(k,0)), 1)
         qct_final[ym] = row
@@ -151,9 +153,9 @@ print("=== QUALCOMM QCT VERIFIED (20 QUARTERS) ===")
 for ym in sorted(qct_final.keys()):
     r = qct_final[ym]
     tot = r.get("qct", 0)
-    h, a, io = r.get("handsets", 0), r.get("automotive", 0), r.get("iot", 0)
-    diff = round(tot - (h + a + io), 1)
-    print(f"  {ym} ({r['form']:8s}): QCT={tot:7.1f} | Hand={h:6.1f} | Auto={a:6.1f} | IoT={io:6.1f} | diff={diff}")
+    h, a, io, rf = r.get("handsets", 0), r.get("automotive", 0), r.get("iot", 0), r.get("rffe", 0)
+    diff = round(tot - (h + a + io + rf), 1)
+    print(f"  {ym} ({r['form']:8s}): QCT={tot:7.1f} | Hand={h:6.1f} | RFFE={rf:6.1f} | Auto={a:6.1f} | IoT={io:6.1f} | diff={diff}")
 
 tsmc_6ks = [
   ("Q1 2022", "2022-03", "0001564590-22-014381"),
@@ -232,6 +234,7 @@ for ym in sorted(tsmc_data.keys()):
     qct_hand = qf.get("handsets", 0)
     qct_auto = qf.get("automotive", 0)
     qct_iot = qf.get("iot", 0)
+    qct_rffe = qf.get("rffe", 0) or 0
     qct_share = round(qct_tot / qr * 100, 1) if qr else 0
     hand_share_qct = round(qct_hand / qct_tot * 100, 1) if qct_tot else 0
     auto_share_qct = round(qct_auto / qct_tot * 100, 1) if qct_tot else 0
@@ -252,6 +255,7 @@ for ym in sorted(tsmc_data.keys()):
         "qcom_qct_handsets_musd": qct_hand,
         "qcom_qct_automotive_musd": qct_auto,
         "qcom_qct_iot_musd": qct_iot,
+        "qcom_qct_rffe_musd": qct_rffe,
         "qcom_qct_share_pct": qct_share,
         "qcom_handsets_share_qct_pct": hand_share_qct,
         "qcom_auto_share_qct_pct": auto_share_qct,

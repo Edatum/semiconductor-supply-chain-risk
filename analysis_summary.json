@@ -1,14 +1,20 @@
 {
   "n_quarters": 19,
+  "n_columns": 29,
   "period_start": "Q1 2022",
   "period_end": "Q3 2026",
   "missing_values": 0,
   "fy26_qct_avg_musd": 9302.0,
   "qcom_inv_min_musd": 4555.0,
   "qcom_inv_max_musd": 8640.0,
+  "qcom_inv_q2_2026_musd": 8379.0,
+  "qcom_inv_q3_2026_musd": 8640.0,
   "qcom_dio_min": 89.4,
   "qcom_dio_max": 163.7,
   "qcom_dio_latest": 155.1,
+  "qcom_dio_q2_2023": 159.5,
+  "qcom_dio_q2_2026": 163.7,
+  "qcom_dio_q4_2025": 109.2,
   "qcom_gm_start": 58.37,
   "qcom_gm_latest": 50.75,
   "tsmc_gm_min": 53.0,
@@ -20,16 +26,64 @@
   "tsmc_adv_latest": 79,
   "tsmc_lead_start": 20,
   "tsmc_lead_latest": 69,
+  "tsmc_rev_start_busd": 17.57,
+  "tsmc_rev_latest_busd": 46.72,
+  "tsmc_3nm_first_pct": 6,
+  "tsmc_3nm_latest_pct": 33,
+  "tsmc_5nm_latest_pct": 28,
+  "tsmc_2nm_q2_2026_pct": 3,
+  "tsmc_2nm_latest_pct": 8,
+  "tsmc_mature_start": 50,
+  "tsmc_mature_latest": 21,
   "qcom_auto_start_musd": 339.0,
   "qcom_auto_latest_musd": 1989.0,
   "qcom_auto_growth_x": 5.87,
+  "qcom_auto_share_latest_pct": 22.1,
+  "qcom_handsets_q4_2025_musd": 7824.0,
+  "qcom_handsets_latest_musd": 5138.0,
+  "qcom_handsets_share_latest_pct": 57.0,
+  "qcom_handsets_share_q1_2022_pct": 66.2,
+  "qcom_iot_latest_musd": 1888.0,
+  "qcom_iot_share_latest_pct": 20.9,
+  "qcom_qct_latest_musd": 9015.0,
+  "qcom_qct_q4_2025_musd": 10613.0,
+  "qcom_inv_q1_2022_musd": 4555.0,
+  "qcom_inv_q4_2022_musd": 6932.0,
+  "qct_rffe_q1_2022_musd": 1160.0,
+  "qct_rffe_q2_2022_musd": 1046.0,
+  "qct_rffe_q3_2022_musd": 992.0,
+  "qct_mix_reconciles": true,
+  "handsets_share_footnote": "qcom_handsets_share_qct_pct = handsets / QCT. In Q1-Q3 2022, QCT also includes separately reported RFFE, so handset share is not fully comparable with later quarters after RFFE was folded into Handsets, Automotive, and IoT. SEC Note [4] states that a substantial portion of RFFE is sold for handsets.",
+  "dio_methodology": {
+    "formula": "(Ending Inventory / Quarterly COGS) x 91.25",
+    "standardized_quarter_days": 91.25,
+    "q3_2024_quarter_days": 98,
+    "q3_2024_dio_standardized": 131.2,
+    "q3_2024_dio_actual_days": 140.9,
+    "reference_band_days": 120,
+    "trigger_days": 135,
+    "quarters_above_135": 8,
+    "quarters_above_135_list": [
+      "Q4 2022",
+      "Q1 2023",
+      "Q2 2023",
+      "Q3 2023",
+      "Q1 2024",
+      "Q1 2026",
+      "Q2 2026",
+      "Q3 2026"
+    ],
+    "benchmark_note": "The 120-day reference band and 135-day trigger are internal analyst benchmarks for this portfolio, not Qualcomm-reported targets."
+  },
   "correlations": {
     "tsmc_leading_edge_vs_qcom_gm": {
       "n": 19,
       "pearson_r": -0.677,
-      "p_param": 0.0,
+      "p_param": 0.001467,
+      "p_param_display": "0.001",
       "spearman_rho": -0.683,
       "p_perm_1000": 0.001,
+      "p_perm_display": "0.001",
       "null_95_ci": [
         -0.414,
         0.489
@@ -39,9 +93,11 @@
     "tsmc_leading_edge_vs_gm_spread": {
       "n": 19,
       "pearson_r": 0.569,
-      "p_param": 0.0,
+      "p_param": 0.011028,
+      "p_param_display": "0.011",
       "spearman_rho": 0.648,
       "p_perm_1000": 0.011,
+      "p_perm_display": "0.011",
       "null_95_ci": [
         -0.475,
         0.437
@@ -51,9 +107,11 @@
     "tsmc_rev_vs_tsmc_gm": {
       "n": 19,
       "pearson_r": 0.819,
-      "p_param": 0.0,
+      "p_param": 1.8e-05,
+      "p_param_display": "< 0.001",
       "spearman_rho": 0.725,
-      "p_perm_1000": 0.0,
+      "p_perm_1000": 0.000999,
+      "p_perm_display": "< 0.001",
       "null_95_ci": [
         -0.424,
         0.471
@@ -63,9 +121,11 @@
     "qcom_auto_vs_inventory": {
       "n": 19,
       "pearson_r": 0.773,
-      "p_param": 0.0,
+      "p_param": 0.000103,
+      "p_param_display": "< 0.001",
       "spearman_rho": 0.528,
-      "p_perm_1000": 0.0,
+      "p_perm_1000": 0.000999,
+      "p_perm_display": "< 0.001",
       "null_95_ci": [
         -0.466,
         0.503
@@ -75,12 +135,86 @@
     "qcom_dio_vs_qct_rev": {
       "n": 19,
       "pearson_r": -0.758,
-      "p_param": 0.0,
+      "p_param": 0.000172,
+      "p_param_display": "< 0.001",
       "spearman_rho": -0.786,
       "p_perm_1000": 0.001,
+      "p_perm_display": "0.001",
       "null_95_ci": [
         -0.426,
         0.471
+      ],
+      "verdict": "Real"
+    }
+  },
+  "correlations_qoq_diff": {
+    "tsmc_leading_edge_vs_qcom_gm": {
+      "n": 18,
+      "pearson_r": 0.326,
+      "p_param": 0.187212,
+      "p_param_display": "0.187",
+      "spearman_rho": 0.378,
+      "p_perm_1000": 0.191,
+      "p_perm_display": "0.191",
+      "null_95_ci": [
+        -0.476,
+        0.472
+      ],
+      "verdict": "Possible chance"
+    },
+    "tsmc_leading_edge_vs_gm_spread": {
+      "n": 18,
+      "pearson_r": -0.059,
+      "p_param": 0.815585,
+      "p_param_display": "0.816",
+      "spearman_rho": -0.043,
+      "p_perm_1000": 0.819,
+      "p_perm_display": "0.819",
+      "null_95_ci": [
+        -0.47,
+        0.431
+      ],
+      "verdict": "Possible chance"
+    },
+    "tsmc_rev_vs_tsmc_gm": {
+      "n": 18,
+      "pearson_r": 0.318,
+      "p_param": 0.198936,
+      "p_param_display": "0.199",
+      "spearman_rho": 0.193,
+      "p_perm_1000": 0.221,
+      "p_perm_display": "0.221",
+      "null_95_ci": [
+        -0.492,
+        0.471
+      ],
+      "verdict": "Possible chance"
+    },
+    "qcom_auto_vs_inventory": {
+      "n": 18,
+      "pearson_r": 0.323,
+      "p_param": 0.191498,
+      "p_param_display": "0.191",
+      "spearman_rho": 0.443,
+      "p_perm_1000": 0.213,
+      "p_perm_display": "0.213",
+      "null_95_ci": [
+        -0.447,
+        0.517
+      ],
+      "verdict": "Possible chance"
+    },
+    "qcom_dio_vs_qct_rev": {
+      "n": 18,
+      "pearson_r": -0.857,
+      "p_param": 5e-06,
+      "p_param_display": "< 0.001",
+      "spearman_rho": -0.806,
+      "p_perm_1000": 0.000999,
+      "p_perm_display": "< 0.001",
+      "null_95_ci": [
+        -0.482,
+        0.421
       ],
       "verdict": "Real"
     }
@@ -89,9 +223,11 @@
     "lag_0_dio_vs_qct_qoq": {
       "n": 18,
       "pearson_r": -0.444,
-      "p_param": 0.0,
+      "p_param": 0.065237,
+      "p_param_display": "0.065",
       "spearman_rho": -0.488,
       "p_perm_1000": 0.077,
+      "p_perm_display": "0.077",
       "null_95_ci": [
         -0.479,
         0.483
@@ -101,9 +237,11 @@
     "lag_1_dio_vs_future_qct_qoq": {
       "n": 18,
       "pearson_r": 0.258,
-      "p_param": 0.0,
+      "p_param": 0.301988,
+      "p_param_display": "0.302",
       "spearman_rho": 0.218,
       "p_perm_1000": 0.287,
+      "p_perm_display": "0.287",
       "null_95_ci": [
         -0.481,
         0.47
@@ -113,9 +251,11 @@
     "lag_1_qct_qoq_vs_future_dio_chg": {
       "n": 17,
       "pearson_r": 0.034,
-      "p_param": 0.0,
+      "p_param": 0.897572,
+      "p_param_display": "0.898",
       "spearman_rho": 0.037,
       "p_perm_1000": 0.89,
+      "p_perm_display": "0.890",
       "null_95_ci": [
         -0.463,
         0.486
@@ -125,9 +265,11 @@
     "lag_2_dio_vs_future_qct_qoq": {
       "n": 17,
       "pearson_r": 0.247,
-      "p_param": 0.0,
+      "p_param": 0.33978,
+      "p_param_display": "0.340",
       "spearman_rho": 0.279,
       "p_perm_1000": 0.335,
+      "p_perm_display": "0.335",
       "null_95_ci": [
         -0.483,
         0.444
@@ -137,15 +279,31 @@
     "lag_2_qct_qoq_vs_future_dio_chg": {
       "n": 16,
       "pearson_r": 0.293,
-      "p_param": 0.0,
+      "p_param": 0.271474,
+      "p_param_display": "0.271",
       "spearman_rho": 0.456,
       "p_perm_1000": 0.265,
+      "p_perm_display": "0.265",
       "null_95_ci": [
         -0.454,
         0.483
       ],
       "verdict": "Possible chance"
     }
+  },
+  "monte_carlo_parameters": {
+    "baseline_yield": 0.7,
+    "baseline_yield_rationale": "Assumed starting yield on a new 3nm/2nm node. Foundry yields are confidential.",
+    "ramp_penalty": 1.4,
+    "ramp_penalty_rationale": "Replacement-cycle factor for lost leading-edge wafers that take about 12 weeks to re-fab. The model uses 1.4.",
+    "leading_edge_exposure": 0.65,
+    "leading_edge_exposure_rationale": "Assumed share of quarterly QCT revenue tied to <=5nm flagship and automotive nodes.",
+    "fungible_buffer_days": 10.0,
+    "fungible_buffer_rationale": "Assumed finished-die days that can ship against a sudden flagship shock. WIP cannot ship immediately.",
+    "rev_at_risk_cap": 0.35,
+    "rev_at_risk_cap_rationale": "Maximum quarterly QCT revenue fraction treated as exposed in one shock quarter.",
+    "expediting_recovery_applied": false,
+    "osat_delay_note": "A 2-4 week OSAT packaging delay can defer QCT revenue across quarters rather than permanently lose it. The Monte Carlo figures are in-quarter revenue at risk under the stated buffer assumption."
   },
   "monte_carlo_main": {
     "Baseline Normal Ops": {
@@ -248,5 +406,89 @@
       "mean_buffer_days_hit": 20.2,
       "p95_buffer_days_hit": 25.4
     }
+  },
+  "osat_vs_yield_ratio_10d_buffer": 64.3,
+  "compound_buffer_cut_10d_to_20d_pct": 86.3,
+  "monte_carlo_sensitivity": {
+    "note": "OSAT-vs-yield ratio and compound mean risk are conditional on the assumed fungible buffer, leading-edge exposure, and ramp penalty. The 64.3x headline uses the 10-day, 65%, 1.4x baseline.",
+    "rows": [
+      {
+        "case": "buffer_0d",
+        "fungible_buffer_days": 0.0,
+        "leading_edge_exposure": 0.65,
+        "ramp_penalty": 1.4,
+        "yield_dip_mean_musd": 782.9,
+        "osat_delay_mean_musd": 1481.9,
+        "osat_vs_yield_ratio": 1.9,
+        "compound_mean_musd": 2061.5,
+        "compound_p95_musd": 2586.5
+      },
+      {
+        "case": "buffer_5d",
+        "fungible_buffer_days": 5.0,
+        "leading_edge_exposure": 0.65,
+        "ramp_penalty": 1.4,
+        "yield_dip_mean_musd": 277.0,
+        "osat_delay_mean_musd": 972.2,
+        "osat_vs_yield_ratio": 3.5,
+        "compound_mean_musd": 1551.8,
+        "compound_p95_musd": 2076.8
+      },
+      {
+        "case": "buffer_10d",
+        "fungible_buffer_days": 10.0,
+        "leading_edge_exposure": 0.65,
+        "ramp_penalty": 1.4,
+        "yield_dip_mean_musd": 7.2,
+        "osat_delay_mean_musd": 463.3,
+        "osat_vs_yield_ratio": 64.3,
+        "compound_mean_musd": 1042.1,
+        "compound_p95_musd": 1567.1
+      },
+      {
+        "case": "buffer_15.75d",
+        "fungible_buffer_days": 15.75,
+        "leading_edge_exposure": 0.65,
+        "ramp_penalty": 1.4,
+        "yield_dip_mean_musd": 0.0,
+        "osat_delay_mean_musd": 64.7,
+        "osat_vs_yield_ratio": null,
+        "compound_mean_musd": 464.6,
+        "compound_p95_musd": 981.0
+      },
+      {
+        "case": "buffer_20d",
+        "fungible_buffer_days": 20.0,
+        "leading_edge_exposure": 0.65,
+        "ramp_penalty": 1.4,
+        "yield_dip_mean_musd": 0.0,
+        "osat_delay_mean_musd": 0.0,
+        "osat_vs_yield_ratio": null,
+        "compound_mean_musd": 142.6,
+        "compound_p95_musd": 547.7
+      },
+      {
+        "case": "exposure_100pct",
+        "fungible_buffer_days": 10.0,
+        "leading_edge_exposure": 1.0,
+        "ramp_penalty": 1.4,
+        "yield_dip_mean_musd": 233.2,
+        "osat_delay_mean_musd": 1260.4,
+        "osat_vs_yield_ratio": 5.4,
+        "compound_mean_musd": 2152.1,
+        "compound_p95_musd": 2959.8
+      },
+      {
+        "case": "ramp_1_0x",
+        "fungible_buffer_days": 10.0,
+        "leading_edge_exposure": 0.65,
+        "ramp_penalty": 1.0,
+        "yield_dip_mean_musd": 0.0,
+        "osat_delay_mean_musd": 437.7,
+        "osat_vs_yield_ratio": null,
+        "compound_mean_musd": 851.9,
+        "compound_p95_musd": 1323.7
+      }
+    ]
   }
 }
