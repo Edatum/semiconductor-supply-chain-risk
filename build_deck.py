@@ -10,6 +10,17 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 base_dir = BASE_DIR
 charts_dir = os.path.join(base_dir, "charts")
 out_pptx = os.path.join(base_dir, "Qualcomm_SoC_Supply_Chain_Yield_Risk_Eduardo_Santos.pptx")
+with open(os.path.join(base_dir, "analysis_summary.json")) as f:
+    S = json.load(f)
+
+def pdisp(block, key="p_perm_display"):
+    return block[key]
+
+def money(v, digits=1):
+    return f"${v:,.{digits}f}M"
+
+def ratio_txt(v):
+    return "n/a" if v is None else f"{v:.1f}x"
 
 # Build a clean 16:9 presentation from scratch so zero third-party logos or school metadata exist
 prs = Presentation()
@@ -142,7 +153,7 @@ add_textbox(s1, 1.25, 1.72, 10.9, 1.35,
             size=31, bold=True, color=NAVY, line_spacing=1.12)
 
 add_textbox(s1, 1.25, 3.22, 10.5, 0.82,
-            "I analyzed 19 quarters of SEC filings from Qualcomm and TSMC to measure how leading-edge node concentration drives margin divergence and inventory waves, then stress-tested QCT fill rates with Monte Carlo simulation.",
+            "I analyzed 19 quarters of SEC filings from Qualcomm and TSMC to see how leading-edge node share lines up with margins and inventory, then stress-tested QCT fill rates with Monte Carlo simulation.",
             size=12.8, color=SLATE, line_spacing=1.25)
 
 pills = [
@@ -163,14 +174,14 @@ add_textbox(s1, 8.65, 5.84, 3.55, 0.62, "Python  |  SEC EDGAR  |  Monte Carlo\nD
 
 # ================= SLIDE 2: EXECUTIVE SUMMARY =================
 s2 = new_slide()
-add_header(s2, "01  Executive Summary", "Leading-edge foundry concentration squeezed fabless margins while inventory reached $8.64B", 2,
+add_header(s2, "01  Executive Summary", "Leading-edge foundry share rose while Qualcomm margins fell and inventory reached $8.64B", 2,
            "Sources: Qualcomm SEC Form 10-K/10-Q (CIK 0000804328) and TSMC SEC Form 6-K (CIK 0001046179), Q1 2022 to Q3 2026.")
 
 kpis = [
-    ("79%", "TSMC Advanced Share", "Nodes at 7nm and below climbed from 50% in Q1 2022 to 79% in Q3 2026 on $46.72B sales."),
-    ("+15.7 pp", "Foundry Margin Lead", "TSMC reached 66.41% gross margin in Q3 2026 while Qualcomm compressed to 50.75%."),
-    ("$8.64B", "Q3 2026 QCOM Inventory", "Ending inventory hit a 5-year high at 155.1 DIO after peaking at 163.7 DIO in Q2 2026."),
-    ("$1,042M", "Compound Shock Risk", "Simulated mean QCT quarterly revenue at risk when a yield dip and OSAT delay hit together."),
+    ("79%", "TSMC Advanced Share", "Nodes at 7nm and below moved from 50% in Q1 2022 to 79% in Q3 2026 on $46.72B sales."),
+    ("+15.7 pp", "Margin Spread", "TSMC reached 66.41% gross margin in Q3 2026 while Qualcomm was at 50.75%."),
+    ("$8.64B", "Q3 2026 QCOM Inventory", "Ending inventory reached $8.64B at 155.1 DIO after DIO peaked at 163.7 days in Q2 2026."),
+    ("$1,042M", "Compound Shock Risk", "Simulated mean QCT quarterly revenue at risk under a 10-day fungible buffer when yield and OSAT shocks hit together."),
 ]
 for i, (num, lab, desc) in enumerate(kpis):
     kx = 0.55 + i * 3.11
@@ -182,21 +193,21 @@ for i, (num, lab, desc) in enumerate(kpis):
 
 add_rect(s2, 0.55, 3.70, 6.00, 3.12, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
 add_rect(s2, 0.55, 3.70, 0.08, 3.12, fill_rgb=BLUE, border_rgb=None)
-add_textbox(s2, 0.80, 3.88, 5.55, 0.32, "What the verified SEC filings prove", size=12.5, bold=True, color=NAVY)
+add_textbox(s2, 0.80, 3.88, 5.55, 0.32, "What the verified SEC filings show", size=12.5, bold=True, color=NAVY)
 add_bullets(s2, 0.80, 4.26, 5.55, 2.40, [
-    ("Strong foundry margin shift.", "TSMC leading-edge share at 5nm and below moved against Qualcomm gross margin with r = -0.677 and permutation p = 0.001."),
-    ("Two inventory bullwhip waves.", "Qualcomm DIO jumped to 159.5 days in Q2 2023 and surged again to 163.7 days in Q2 2026 as wafer costs rose."),
-    ("Automotive reshaped chip mix.", "QCT Automotive grew 5.87x from $339M to $1,989M and now represents 22.1% of QCT revenue."),
-], size=9.8, space_after=8)
+    ("Level margin association.", "TSMC leading-edge share at 5nm and below moved against Qualcomm gross margin with r = -0.677 and permutation p = 0.001. After QoQ differencing, r = 0.326 and the pair is Possible chance."),
+    ("Two inventory cycles.", "Qualcomm DIO reached 159.5 days in Q2 2023 and 163.7 days in Q2 2026. Inventory peaked at $8.64B in Q3 2026."),
+    ("Automotive mix shift.", "QCT Automotive grew 5.87x from $339M to $1,989M and now represents 22.1% of QCT revenue. Handset revenue fell from $7,824M in Q4 2025 to $5,138M in Q3 2026."),
+], size=9.5, space_after=7)
 
 add_rect(s2, 6.78, 3.70, 6.00, 3.12, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
 add_rect(s2, 6.78, 3.70, 0.08, 3.12, fill_rgb=NAVY, border_rgb=None)
 add_textbox(s2, 7.03, 3.88, 5.55, 0.32, "What SoC Operations should protect", size=12.5, bold=True, color=NAVY)
 add_bullets(s2, 7.03, 4.26, 5.55, 2.40, [
-    ("Packaging delays hurt more than yield dips.", "In my 10,000-run stress test, a 2 to 4 week OSAT delay creates $463M mean risk versus $7M for an isolated yield dip."),
-    ("Fungible buffer drives resilience.", "Expanding flagship finished-die buffer from 10 days to 20 days cuts compound mean revenue at risk by 86.3%."),
-    ("Separate WIP from shippable stock.", "High total DIO does not protect flagship launches when most inventory sits in raw wafers and automotive qualification stock."),
-], size=9.8, space_after=8)
+    ("Packaging delays vs yield dips.", "Under the assumed 10-day buffer, a 2 to 4 week OSAT delay creates $463.3M mean in-quarter risk versus $7.2M for an isolated yield dip (64.3x). That delay may defer revenue across quarters."),
+    ("Fungible buffer changes the result.", "Expanding flagship finished-die buffer from 10 days to 20 days cuts compound mean revenue at risk by 86.3% to $142.6M."),
+    ("Separate WIP from shippable stock.", "High total DIO does not by itself protect flagship launches if most inventory sits in raw wafers and allocated stock."),
+], size=9.5, space_after=7)
 
 # ================= SLIDE 3: DATA AUDIT & METHODOLOGY =================
 s3 = new_slide()
@@ -210,11 +221,11 @@ add_textbox(s3, 0.78, 1.42, 6.50, 0.32, "Dataset Radiography and Reconciliation 
 rows_tbl = [
     ("Audit Check", "Observed Result", "Status"),
     ("Time Window", "19 calendar quarters, Q1 2022 to Q3 2026", "Verified"),
-    ("Missing Values", "0 missing entries across 28 columns", "Clean"),
+    ("Missing Values", "0 missing entries across 29 columns, including RFFE", "Clean"),
     ("FY25 QCT Sum", "$38,367.0M vs $38,367.0M in Form 10-K", "Exact match"),
     ("FY26 QCT Sum", "$37,208.0M vs $37,208.0M in Form 10-K", "Exact match"),
-    ("FY22 RFFE Note", "RFFE reported separately before FY23 fold-in", "Documented"),
-    ("DIO Formula", "(Ending Inventory / Quarterly COGS) x 91.25", "Standardized"),
+    ("FY22 RFFE Note", "RFFE $1,160M / $1,046M / $992M in Q1-Q3 2022, then folded in", "Reconciled"),
+    ("DIO Formula", "91.25-day DIO; Q3 2024 actual-days DIO 140.9 vs 131.2", "Documented"),
     ("Industry Context", "SIA/WSTS sales $627.6B in 2024, $791.7B in 2025", "Sourced"),
 ]
 tbl_shape = s3.shapes.add_table(len(rows_tbl), 3, Inches(0.78), Inches(1.84), Inches(6.50), Inches(4.65))
@@ -249,10 +260,10 @@ add_rect(s3, 7.72, 1.24, 5.06, 5.58, fill_rgb=WHITE, border_rgb=BORDER, rounded=
 add_textbox(s3, 7.95, 1.42, 4.60, 0.32, "Four-Stage Analytical Workflow", size=12.2, bold=True, color=NAVY)
 
 stages = [
-    ("01  Radiography and Audit", "I kept raw SEC files untouched, reconciled quarterly QCT sums to 10-K totals, and logged the FY22 RFFE reclassification."),
-    ("02  Shuffle-Tested Statistics", "I set rules before running numbers and used 1,000 random permutations per pair to verify real signals on N = 19 quarters."),
-    ("03  Monte Carlo Stress Test", "I anchored 10,000 simulation runs on the real FY26 QCT baseline of $9,302M per quarter to quantify yield and OSAT risk."),
-    ("04  Sensitivity Verification", "I re-ran the simulation with a second seed and tested a 20-day fungible buffer so every assumption stays transparent."),
+    ("01  Radiography and Audit", "I kept raw SEC files untouched, reconciled QCT sums to 10-K totals, and added FY22 RFFE so the mix equals QCT revenue."),
+    ("02  Shuffle-Tested Statistics", "I used 1,000 permutations on level series and QoQ first differences. After differencing, only DIO vs QCT revenue stays Real."),
+    ("03  Monte Carlo Stress Test", "I anchored 10,000 runs on the FY26 QCT baseline of $9,302M per quarter, with a 10-day fungible buffer as the base case."),
+    ("04  Sensitivity Verification", "I re-ran seed 99 and varied buffer, exposure, and ramp penalty so the 64.3x ratio stays tied to the 10-day case."),
 ]
 for i, (st_t, st_b) in enumerate(stages):
     sy = 1.88 + i * 1.18
@@ -285,7 +296,7 @@ add_textbox(s4, 9.66, 5.80, 2.78, 0.72, "Because 79% of TSMC sales now sit in ad
 
 # ================= SLIDE 5: MARGIN DIVERGENCE =================
 s5 = new_slide()
-add_header(s5, "04  Margin Divergence", "Foundry pricing power widened the TSMC-to-Qualcomm margin spread to +15.7 pp", 5,
+add_header(s5, "04  Margin Divergence", "TSMC and Qualcomm gross margins diverged to a +15.7 pp spread by Q3 2026", 5,
            "Sources: Qualcomm SEC Form 10-K/10-Q XBRL financials and TSMC Form 6-K quarterly margins, Q1 2022 to Q3 2026.")
 
 add_rect(s5, 0.55, 1.24, 8.55, 5.58, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
@@ -296,9 +307,9 @@ add_rect(s5, 9.30, 1.24, 3.48, 0.08, fill_rgb=NAVY, border_rgb=None)
 add_textbox(s5, 9.52, 1.46, 3.05, 0.32, "Shuffle-Tested Evidence", size=12.0, bold=True, color=NAVY)
 
 stat_boxes = [
-    ("r = -0.677", "p = 0.001  |  Real", "TSMC <=5nm share vs Qualcomm Gross Margin"),
-    ("r = +0.569", "p = 0.011  |  Real", "TSMC <=5nm share vs Margin Spread"),
-    ("r = +0.819", "p = 0.000  |  Real", "TSMC Quarterly Revenue vs TSMC Gross Margin"),
+    ("r = -0.677", "p = 0.001  |  Real", "Level: TSMC <=5nm share vs Qualcomm GM. QoQ diff r = 0.326, Possible chance."),
+    ("r = +0.569", "p = 0.011  |  Real", "Level: TSMC <=5nm share vs margin spread. QoQ diff r = -0.059, Possible chance."),
+    ("r = +0.819", "p < 0.001  |  Real", "Level: TSMC revenue vs TSMC GM. QoQ diff r = 0.318, Possible chance."),
 ]
 for i, (rv, pv, desc) in enumerate(stat_boxes):
     by = 1.90 + i * 1.12
@@ -308,13 +319,13 @@ for i, (rv, pv, desc) in enumerate(stat_boxes):
     add_textbox(s5, 9.66, by + 0.44, 2.78, 0.46, desc, size=8.6, color=SLATE, line_spacing=1.14)
 
 add_textbox(s5, 9.52, 5.34, 3.05, 1.32,
-            "In Q1 2022 Qualcomm held a 2.77 pp gross margin edge over TSMC. By Q3 2026 the spread flipped to +15.66 pp in favor of TSMC as 3nm and 2nm wafer pricing lifted foundry margins to 66.41%.",
-            size=9.1, color=DARK_TXT, line_spacing=1.18)
+            "In Q1 2022 Qualcomm held a 2.77 pp gross margin edge over TSMC. By Q3 2026 the spread was +15.66 pp, with TSMC at 66.41%. Level correlations can reflect shared trends and do not show that node mix caused the margin change.",
+            size=8.8, color=DARK_TXT, line_spacing=1.16)
 
 # ================= SLIDE 6: INVENTORY & DIO BULLWHIP =================
 s6 = new_slide()
-add_header(s6, "05  Inventory and DIO Cycle", "Qualcomm hit two inventory bullwhip waves reaching $8.64B and 155.1 DIO in Q3 2026", 6,
-           "Sources: Qualcomm SEC Form 10-K/10-Q XBRL InventoryNet and CostOfRevenue, Q1 2022 to Q3 2026.")
+add_header(s6, "05  Inventory and DIO Cycle", "Qualcomm inventory reached $8.64B in Q3 2026 after two DIO peaks", 6,
+           "Sources: Qualcomm SEC Form 10-K/10-Q XBRL InventoryNet and CostOfRevenue, Q1 2022 to Q3 2026. DIO uses a 91.25-day quarter.")
 
 add_rect(s6, 0.55, 1.24, 8.55, 5.58, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
 s6.shapes.add_picture(os.path.join(charts_dir, "chart3_qcom_inventory_dio_cycle.png"), Inches(0.67), Inches(1.42), width=Inches(8.30))
@@ -323,11 +334,11 @@ add_rect(s6, 9.30, 1.24, 3.48, 5.58, fill_rgb=WHITE, border_rgb=BORDER, rounded=
 add_rect(s6, 9.30, 1.24, 3.48, 0.08, fill_rgb=BLUE, border_rgb=None)
 add_textbox(s6, 9.52, 1.46, 3.05, 0.32, "Cycle and Lag Findings", size=12.0, bold=True, color=NAVY)
 add_bullets(s6, 9.52, 1.88, 3.05, 3.30, [
-    ("Wave 1 in 2022 to 2023.", "Inventory climbed from $4.56B to $6.93B and DIO peaked at 159.5 days in Q2 2023 when handset demand slowed."),
-    ("Recovery in 2024 to 2025.", "DIO normalized to 109.2 days in Q4 2025 as QCT revenue hit a record $10.61B."),
-    ("Wave 2 in 2026.", "Inventory jumped to $8.64B in Q3 2026 and DIO reached 163.7 days in Q2 2026."),
-    ("Strong level link.", "DIO moves inversely with QCT revenue at r = -0.758 and p = 0.001."),
-], size=9.2, space_after=7)
+    ("Cycle 1 in 2022 to 2023.", "Inventory rose from $4.56B to $6.93B and DIO peaked at 159.5 days in Q2 2023 while handset demand slowed."),
+    ("Lower DIO in 2024 to 2025.", "DIO was 109.2 days in Q4 2025 when QCT revenue was $10.61B."),
+    ("Cycle 2 in 2026.", "DIO peaked at 163.7 days in Q2 2026 with $8.379B inventory. Inventory then reached $8.64B in Q3 2026."),
+    ("DIO vs QCT revenue.", "Level r = -0.758 (p = 0.001). QoQ difference r = -0.857 (p < 0.001). This pair still holds after detrending."),
+], size=9.0, space_after=6)
 
 add_rect(s6, 9.52, 5.36, 3.05, 1.24, fill_rgb=INSET_BG, border_rgb=BORDER, rounded=True)
 add_textbox(s6, 9.66, 5.46, 2.78, 0.24, "Honest Lag Check (N = 18)", size=9.0, bold=True, color=NAVY, font=FONT_MONO)
@@ -335,8 +346,8 @@ add_textbox(s6, 9.66, 5.74, 2.78, 0.80, "Quarter-over-quarter lag tests at lag 1
 
 # ================= SLIDE 7: QCT AUTOMOTIVE MIX SHIFT =================
 s7 = new_slide()
-add_header(s7, "06  QCT Segment Shift", "Automotive grew 5.9x to 22.1% of QCT revenue and explains part of the inventory build", 7,
-           "Sources: Qualcomm SEC Form 10-Q/10-K Disaggregated QCT Revenue Tables, Q1 2022 to Q3 2026.")
+add_header(s7, "06  QCT Segment Shift", "Automotive grew 5.87x to 22.1% of QCT revenue alongside the 2026 inventory rebuild", 7,
+           "Sources: Qualcomm SEC Form 10-Q/10-K Disaggregated QCT Revenue Tables, Q1 2022 to Q3 2026. Q1-Q3 2022 include separately reported RFFE.")
 
 add_rect(s7, 0.55, 1.24, 8.55, 5.58, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
 s7.shapes.add_picture(os.path.join(charts_dir, "chart4_qct_mix_automotive_shift.png"), Inches(0.67), Inches(1.42), width=Inches(8.30))
@@ -347,47 +358,77 @@ add_textbox(s7, 9.52, 1.46, 3.05, 0.32, "Mix Shift and Buffer Impact", size=12.0
 
 add_rect(s7, 9.52, 1.88, 3.05, 0.96, fill_rgb=SOFT_BLUE, border_rgb=BLUE, rounded=True)
 add_textbox(s7, 9.66, 1.96, 2.78, 0.34, "5.87x  |  r = +0.773", size=13.5, bold=True, color=BLUE, font=FONT_MONO)
-add_textbox(s7, 9.66, 2.34, 2.78, 0.44, "QCT Automotive vs Ending Inventory (p = 0.000, verified Real)", size=8.6, color=NAVY, line_spacing=1.14)
+add_textbox(s7, 9.66, 2.34, 2.78, 0.44, "Level r = +0.773, p < 0.001. QoQ diff r = 0.323, Possible chance.", size=8.4, color=NAVY, line_spacing=1.14)
 
 add_bullets(s7, 9.52, 3.02, 3.05, 3.60, [
-    ("Handsets moderated.", "Handset revenue moved from $7.82B in Q4 2025 to $5.14B in Q3 2026, dropping to 57.0% of QCT."),
-    ("Automotive scaled rapidly.", "Snapdragon Ride and Digital Cockpit lifted Automotive from $339M to $1,989M per quarter."),
-    ("IoT stayed steady.", "IoT contributed $1,888M in Q3 2026, representing 20.9% of QCT."),
-    ("Operational consequence.", "Automotive SoCs require AEC-Q100 qualification and multi-quarter safety buffers, structurally raising baseline DIO."),
-], size=9.2, space_after=8)
+    ("Handsets declined in 2026.", "Handset revenue moved from $7,824M in Q4 2025 to $5,138M in Q3 2026, or 57.0% of QCT."),
+    ("Automotive scaled rapidly.", "Automotive rose from $339M to $1,989M per quarter. Q1-Q3 2022 stacks also include RFFE of $1,160M, $1,046M, and $992M."),
+    ("IoT in Q3 2026.", "IoT contributed $1,888M in Q3 2026, representing 20.9% of QCT."),
+    ("Inventory context.", "Automotive programs often carry AEC-Q100 qualification stock, but the 2026 inventory rebuild also coincided with the handset revenue decline."),
+], size=9.0, space_after=7)
 
 # ================= SLIDE 8: MONTE CARLO YIELD-TO-SHIP STRESS TEST =================
 s8 = new_slide()
-add_header(s8, "07  Monte Carlo Stress Test", "OSAT packaging delays threaten 64x more mean QCT revenue than isolated yield dips", 8,
-           "Simulated stress test (10,000 runs, seed 42) anchored on verified FY2026 Qualcomm QCT quarterly average ($9,302M).")
+add_header(s8, "07  Monte Carlo Stress Test", "Under a 10-day buffer, OSAT delay mean risk is 64.3x the isolated yield-dip mean", 8,
+           "Simulated stress test (10,000 runs, seed 42) anchored on verified FY2026 Qualcomm QCT quarterly average ($9,302M). Ratio is conditional on the 10-day buffer.")
 
-add_rect(s8, 0.55, 1.24, 9.05, 4.35, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
-s8.shapes.add_picture(os.path.join(charts_dir, "chart5_monte_carlo_yield_risk.png"), Inches(0.66), Inches(1.36), width=Inches(8.83))
+add_rect(s8, 0.55, 1.18, 8.35, 3.18, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
+s8.shapes.add_picture(os.path.join(charts_dir, "chart5_monte_carlo_yield_risk.png"), Inches(0.64), Inches(1.24), width=Inches(8.15))
 
-# Right assumptions + sensitivity card
-add_rect(s8, 9.80, 1.24, 2.98, 4.35, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
-add_rect(s8, 9.80, 1.24, 2.98, 0.08, fill_rgb=BLUE, border_rgb=None)
-add_textbox(s8, 9.98, 1.44, 2.62, 0.30, "Explicit Model Assumptions", size=11.0, bold=True, color=NAVY)
-add_bullets(s8, 9.98, 1.80, 2.62, 3.65, [
-    ("Real revenue anchor.", "FY26 QCT average of $9,302M per quarter with 65% leading-edge exposure."),
-    ("Tight launch buffer.", "10 fungible finished-die days for a flagship SKU, since WIP wafers cannot ship immediately."),
-    ("Seed check passed.", "Seed 99 reproduced compound mean risk within 0.0% ($1,042.1M)."),
-    ("20-day sensitivity.", "Doubling fungible buffer cuts compound mean risk by 86.3% to $142.6M."),
-], size=8.9, space_after=7)
+add_rect(s8, 9.08, 1.18, 3.70, 3.18, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
+add_rect(s8, 9.08, 1.18, 3.70, 0.08, fill_rgb=BLUE, border_rgb=None)
+add_textbox(s8, 9.24, 1.32, 3.40, 0.24, "Explicit Model Assumptions", size=11.0, bold=True, color=NAVY)
+add_bullets(s8, 9.24, 1.58, 3.40, 2.66, [
+    ("Revenue anchor.", "FY26 QCT average of $9,302M with 65% leading-edge exposure."),
+    ("10-day buffer.", "Fungible finished-die days for a flagship SKU. WIP cannot ship immediately."),
+    ("Other parameters.", "Baseline yield 0.70, ramp penalty 1.4, and a 35% revenue-at-risk cap."),
+    ("OSAT timing.", "A 2 to 4 week delay may defer revenue across quarters rather than permanently lose it."),
+], size=8.5, space_after=5)
 
-# Bottom summary strip across full width
-add_rect(s8, 0.55, 5.76, 12.23, 1.08, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
-add_rect(s8, 0.55, 5.76, 0.08, 1.08, fill_rgb=NAVY, border_rgb=None)
-strip_items = [
-    ("Foundry Yield Dip (3 to 8 pp)", "$7M mean  |  $62M P95", "99.9% fill rate. Mostly absorbed by a 10-day buffer."),
-    ("OSAT / CoWoS Delay (2 to 4 wk)", "$463M mean  |  $889M P95", "95.0% fill rate. Packaging bottlenecks drive immediate misses."),
-    ("Compound Shock (Yield + Delay)", "$1,042M mean  |  $1,567M P95", "88.8% fill rate and 20.2 buffer days consumed on average."),
-]
-for i, (st1, st2, st3) in enumerate(strip_items):
-    sx = 0.82 + i * 3.98
-    add_textbox(s8, sx, 5.86, 3.80, 0.24, st1, size=9.2, bold=True, color=NAVY)
-    add_textbox(s8, sx, 6.12, 3.80, 0.24, st2, size=10.2, bold=True, color=BLUE, font=FONT_MONO)
-    add_textbox(s8, sx, 6.38, 3.80, 0.36, st3, size=8.3, color=SLATE, line_spacing=1.12)
+# Sensitivity table
+add_rect(s8, 0.55, 4.48, 12.23, 2.42, fill_rgb=WHITE, border_rgb=BORDER, rounded=True)
+add_textbox(s8, 0.72, 4.54, 11.90, 0.22, "Sensitivity of OSAT/yield ratio and compound mean risk", size=11.0, bold=True, color=NAVY)
+
+sens_header = ["Case", "Buffer", "Exposure", "Ramp", "Yield $M", "OSAT $M", "OSAT/yield", "Compound $M"]
+sens_rows = [sens_header]
+for row in S["monte_carlo_sensitivity"]["rows"]:
+    sens_rows.append([
+        row["case"].replace("_", " "),
+        f"{row['fungible_buffer_days']:g}d",
+        f"{int(row['leading_edge_exposure']*100)}%",
+        f"{row['ramp_penalty']:.1f}x",
+        f"{row['yield_dip_mean_musd']:,.1f}",
+        f"{row['osat_delay_mean_musd']:,.1f}",
+        ratio_txt(row["osat_vs_yield_ratio"]),
+        f"{row['compound_mean_musd']:,.1f}",
+    ])
+sens_tbl_shape = s8.shapes.add_table(len(sens_rows), 8, Inches(0.72), Inches(4.80), Inches(11.90), Inches(2.00))
+sens_tbl = sens_tbl_shape.table
+widths = [1.70, 1.05, 1.15, 0.95, 1.25, 1.25, 1.30, 1.55]
+for i, w in enumerate(widths):
+    sens_tbl.columns[i].width = Inches(w)
+for r_idx, row_vals in enumerate(sens_rows):
+    for c_idx, val in enumerate(row_vals):
+        cell = sens_tbl.cell(r_idx, c_idx)
+        cell.fill.solid()
+        if r_idx == 0:
+            cell.fill.fore_color.rgb = NAVY
+        elif r_idx == 3:
+            cell.fill.fore_color.rgb = SOFT_BLUE
+        elif r_idx % 2 == 1:
+            cell.fill.fore_color.rgb = INSET_BG
+        else:
+            cell.fill.fore_color.rgb = WHITE
+        tf = cell.text_frame
+        tf.word_wrap = True
+        p = tf.paragraphs[0]
+        p.alignment = PP_ALIGN.CENTER if c_idx else PP_ALIGN.LEFT
+        run = p.add_run()
+        run.text = val
+        run.font.name = FONT_SANS
+        run.font.size = Pt(9.0)
+        run.font.bold = (r_idx == 0 or r_idx == 3)
+        run.font.color.rgb = WHITE if r_idx == 0 else DARK_TXT
 
 # ================= SLIDE 9: RECOMMENDATIONS & HONEST LIMITATIONS =================
 s9 = new_slide()
@@ -396,14 +437,14 @@ add_header(s9, "08  Recommendations and Limits", "Three supply chain actions to 
 
 recs = [
     ("01", "Segment Fungible Buffers by End Market",
-     "Stop tracking one blended DIO target across QCT. Separate flagship 3nm and 2nm finished-die buffers (targeting 15 to 20 fungible days ahead of OEM launches) from multi-quarter Automotive AEC-Q100 safety stock.",
-     "Impact: Cuts simulated compound launch risk by up to 86% while preventing handset overbuilds."),
-    ("02", "De-Risk OSAT and CoWoS Packaging First",
-     "Because 2 to 4 week packaging delays cause 64x more mean revenue loss than isolated wafer yield dips, prioritize dual-qualified OSAT test capacity and CoWoS slot reservations 2 quarters before 2nm volume ramps.",
-     "Impact: Protects $463M to $889M per quarter in peak flagship QCT shipments."),
-    ("03", "Tie Foundry Wafer Commits to Margin Triggers",
-     "Monitor the TSMC-to-Qualcomm gross margin spread (+15.7 pp in Q3 2026) alongside DIO above 135 days as an executive trigger to rebalance take-or-pay wafer commitments and multi-source mature RF and IoT nodes.",
-     "Impact: Defends QCT gross margin as 2nm wafer pricing scales across 2027."),
+     "Track flagship 3nm and 2nm finished-die buffers separately from multi-quarter automotive stock. The 15 to 20 fungible-day range is a hypothesis to test against OEM launch calendars.",
+     "Impact: In the 10-day vs 20-day cases, compound mean risk falls 86.3%, from $1,042.1M to $142.6M."),
+    ("02", "Review OSAT and CoWoS Packaging Capacity",
+     "Under the assumed 10-day buffer, a 2 to 4 week OSAT delay shows 64.3x the isolated yield-dip mean. That ratio falls to 1.9x with a 0-day buffer. A packaging delay may defer revenue across quarters.",
+     "Impact: Base-case OSAT in-quarter risk is $463.3M mean and $889.4M P95."),
+    ("03", "Monitor Margin Spread and DIO Together",
+     "Watch the TSMC-to-Qualcomm gross margin spread (+15.66 pp in Q3 2026) with DIO above the internal 135-day benchmark. 8 of 19 quarters exceed 135 days. These are monitoring flags, not proven causal triggers.",
+     "Impact: Gives operations a public-data checklist before internal ERP and OSAT logs are available."),
 ]
 for i, (num, title, body, imp) in enumerate(recs):
     rx = 0.55 + i * 4.14
@@ -421,8 +462,20 @@ add_rect(s9, 0.55, 5.52, 12.23, 1.32, fill_rgb=WHITE, border_rgb=BORDER, rounded
 add_rect(s9, 0.55, 5.52, 0.08, 1.32, fill_rgb=SLATE, border_rgb=None)
 add_textbox(s9, 0.80, 5.64, 11.75, 0.26, "Honest Limitations and What Public SEC Data Cannot See", size=10.5, bold=True, color=NAVY)
 add_textbox(s9, 0.80, 5.94, 11.75, 0.82,
-            "Public SEC filings do not break down Qualcomm inventory into raw wafers, WIP, and finished goods, and foundry wafer yields per node are confidential. Because of that, the Monte Carlo numbers are scenario stress tests rather than accounting forecasts, and 19 quarters are enough to verify structural correlations but too short to prove multi-quarter lag causality. Validating these thresholds with internal ERP and OSAT lead-time logs is the next step.",
+            "Public SEC filings do not split Qualcomm inventory into raw wafers, WIP, and finished goods, and foundry yields are confidential. Monte Carlo results are scenario stress tests, not accounting forecasts. After QoQ differencing, only DIO vs QCT revenue remains a clear correlation. The 120-day and 135-day DIO marks are internal benchmarks. Validating buffers with internal ERP and OSAT logs is the next step.",
             size=9.1, color=SLATE, line_spacing=1.18)
 
 prs.save(out_pptx)
 print("Saved PPTX:", out_pptx)
+
+# Convert to PDF when LibreOffice is available so the executive deck stays in sync
+import shutil, subprocess
+soffice = shutil.which("soffice") or shutil.which("libreoffice")
+if soffice:
+    subprocess.run(
+        [soffice, "--headless", "--convert-to", "pdf", "--outdir", base_dir, out_pptx],
+        check=True,
+    )
+    print("Saved PDF:", out_pptx.replace(".pptx", ".pdf"))
+else:
+    print("LibreOffice not found; skipped PDF conversion")
