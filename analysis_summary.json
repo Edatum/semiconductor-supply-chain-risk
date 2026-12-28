@@ -1,0 +1,252 @@
+{
+  "n_quarters": 19,
+  "period_start": "Q1 2022",
+  "period_end": "Q3 2026",
+  "missing_values": 0,
+  "fy26_qct_avg_musd": 9302.0,
+  "qcom_inv_min_musd": 4555.0,
+  "qcom_inv_max_musd": 8640.0,
+  "qcom_dio_min": 89.4,
+  "qcom_dio_max": 163.7,
+  "qcom_dio_latest": 155.1,
+  "qcom_gm_start": 58.37,
+  "qcom_gm_latest": 50.75,
+  "tsmc_gm_min": 53.0,
+  "tsmc_gm_max": 67.72,
+  "tsmc_gm_latest": 66.41,
+  "gm_spread_start": -2.77,
+  "gm_spread_latest": 15.66,
+  "tsmc_adv_start": 50,
+  "tsmc_adv_latest": 79,
+  "tsmc_lead_start": 20,
+  "tsmc_lead_latest": 69,
+  "qcom_auto_start_musd": 339.0,
+  "qcom_auto_latest_musd": 1989.0,
+  "qcom_auto_growth_x": 5.87,
+  "correlations": {
+    "tsmc_leading_edge_vs_qcom_gm": {
+      "n": 19,
+      "pearson_r": -0.677,
+      "p_param": 0.0,
+      "spearman_rho": -0.683,
+      "p_perm_1000": 0.001,
+      "null_95_ci": [
+        -0.414,
+        0.489
+      ],
+      "verdict": "Real"
+    },
+    "tsmc_leading_edge_vs_gm_spread": {
+      "n": 19,
+      "pearson_r": 0.569,
+      "p_param": 0.0,
+      "spearman_rho": 0.648,
+      "p_perm_1000": 0.011,
+      "null_95_ci": [
+        -0.475,
+        0.437
+      ],
+      "verdict": "Real"
+    },
+    "tsmc_rev_vs_tsmc_gm": {
+      "n": 19,
+      "pearson_r": 0.819,
+      "p_param": 0.0,
+      "spearman_rho": 0.725,
+      "p_perm_1000": 0.0,
+      "null_95_ci": [
+        -0.424,
+        0.471
+      ],
+      "verdict": "Real"
+    },
+    "qcom_auto_vs_inventory": {
+      "n": 19,
+      "pearson_r": 0.773,
+      "p_param": 0.0,
+      "spearman_rho": 0.528,
+      "p_perm_1000": 0.0,
+      "null_95_ci": [
+        -0.466,
+        0.503
+      ],
+      "verdict": "Real"
+    },
+    "qcom_dio_vs_qct_rev": {
+      "n": 19,
+      "pearson_r": -0.758,
+      "p_param": 0.0,
+      "spearman_rho": -0.786,
+      "p_perm_1000": 0.001,
+      "null_95_ci": [
+        -0.426,
+        0.471
+      ],
+      "verdict": "Real"
+    }
+  },
+  "lags": {
+    "lag_0_dio_vs_qct_qoq": {
+      "n": 18,
+      "pearson_r": -0.444,
+      "p_param": 0.0,
+      "spearman_rho": -0.488,
+      "p_perm_1000": 0.077,
+      "null_95_ci": [
+        -0.479,
+        0.483
+      ],
+      "verdict": "Possible chance"
+    },
+    "lag_1_dio_vs_future_qct_qoq": {
+      "n": 18,
+      "pearson_r": 0.258,
+      "p_param": 0.0,
+      "spearman_rho": 0.218,
+      "p_perm_1000": 0.287,
+      "null_95_ci": [
+        -0.481,
+        0.47
+      ],
+      "verdict": "Possible chance"
+    },
+    "lag_1_qct_qoq_vs_future_dio_chg": {
+      "n": 17,
+      "pearson_r": 0.034,
+      "p_param": 0.0,
+      "spearman_rho": 0.037,
+      "p_perm_1000": 0.89,
+      "null_95_ci": [
+        -0.463,
+        0.486
+      ],
+      "verdict": "Possible chance"
+    },
+    "lag_2_dio_vs_future_qct_qoq": {
+      "n": 17,
+      "pearson_r": 0.247,
+      "p_param": 0.0,
+      "spearman_rho": 0.279,
+      "p_perm_1000": 0.335,
+      "null_95_ci": [
+        -0.483,
+        0.444
+      ],
+      "verdict": "Possible chance"
+    },
+    "lag_2_qct_qoq_vs_future_dio_chg": {
+      "n": 16,
+      "pearson_r": 0.293,
+      "p_param": 0.0,
+      "spearman_rho": 0.456,
+      "p_perm_1000": 0.265,
+      "null_95_ci": [
+        -0.454,
+        0.483
+      ],
+      "verdict": "Possible chance"
+    }
+  },
+  "monte_carlo_main": {
+    "Baseline Normal Ops": {
+      "mean_rev_at_risk_musd": 0.0,
+      "p95_rev_at_risk_musd": 0.0,
+      "mean_fill_rate_pct": 100.0,
+      "p05_fill_rate_pct": 100.0,
+      "mean_buffer_days_hit": 2.0,
+      "p95_buffer_days_hit": 3.4
+    },
+    "Foundry Yield Dip (3-8 pp)": {
+      "mean_rev_at_risk_musd": 7.2,
+      "p95_rev_at_risk_musd": 62.3,
+      "mean_fill_rate_pct": 99.92,
+      "p05_fill_rate_pct": 99.33,
+      "mean_buffer_days_hit": 7.7,
+      "p95_buffer_days_hit": 10.6
+    },
+    "OSAT/CoWoS Delay (2-4 wk)": {
+      "mean_rev_at_risk_musd": 463.3,
+      "p95_rev_at_risk_musd": 889.4,
+      "mean_fill_rate_pct": 95.02,
+      "p05_fill_rate_pct": 90.44,
+      "mean_buffer_days_hit": 14.5,
+      "p95_buffer_days_hit": 18.7
+    },
+    "Compound Shock (Yield + Delay)": {
+      "mean_rev_at_risk_musd": 1042.1,
+      "p95_rev_at_risk_musd": 1567.1,
+      "mean_fill_rate_pct": 88.8,
+      "p05_fill_rate_pct": 83.15,
+      "mean_buffer_days_hit": 20.2,
+      "p95_buffer_days_hit": 25.4
+    }
+  },
+  "monte_carlo_seed99_check": {
+    "Baseline Normal Ops": {
+      "mean_rev_at_risk_musd": 0.0,
+      "p95_rev_at_risk_musd": 0.0,
+      "mean_fill_rate_pct": 100.0,
+      "p05_fill_rate_pct": 100.0,
+      "mean_buffer_days_hit": 2.0,
+      "p95_buffer_days_hit": 3.4
+    },
+    "Foundry Yield Dip (3-8 pp)": {
+      "mean_rev_at_risk_musd": 6.7,
+      "p95_rev_at_risk_musd": 60.2,
+      "mean_fill_rate_pct": 99.93,
+      "p05_fill_rate_pct": 99.35,
+      "mean_buffer_days_hit": 7.6,
+      "p95_buffer_days_hit": 10.6
+    },
+    "OSAT/CoWoS Delay (2-4 wk)": {
+      "mean_rev_at_risk_musd": 461.8,
+      "p95_rev_at_risk_musd": 889.3,
+      "mean_fill_rate_pct": 95.04,
+      "p05_fill_rate_pct": 90.44,
+      "mean_buffer_days_hit": 14.5,
+      "p95_buffer_days_hit": 18.7
+    },
+    "Compound Shock (Yield + Delay)": {
+      "mean_rev_at_risk_musd": 1042.1,
+      "p95_rev_at_risk_musd": 1574.9,
+      "mean_fill_rate_pct": 88.8,
+      "p05_fill_rate_pct": 83.07,
+      "mean_buffer_days_hit": 20.2,
+      "p95_buffer_days_hit": 25.4
+    }
+  },
+  "monte_carlo_high_buffer_20d": {
+    "Baseline Normal Ops": {
+      "mean_rev_at_risk_musd": 0.0,
+      "p95_rev_at_risk_musd": 0.0,
+      "mean_fill_rate_pct": 100.0,
+      "p05_fill_rate_pct": 100.0,
+      "mean_buffer_days_hit": 2.0,
+      "p95_buffer_days_hit": 3.4
+    },
+    "Foundry Yield Dip (3-8 pp)": {
+      "mean_rev_at_risk_musd": 0.0,
+      "p95_rev_at_risk_musd": 0.0,
+      "mean_fill_rate_pct": 100.0,
+      "p05_fill_rate_pct": 100.0,
+      "mean_buffer_days_hit": 7.7,
+      "p95_buffer_days_hit": 10.6
+    },
+    "OSAT/CoWoS Delay (2-4 wk)": {
+      "mean_rev_at_risk_musd": 0.0,
+      "p95_rev_at_risk_musd": 0.0,
+      "mean_fill_rate_pct": 100.0,
+      "p05_fill_rate_pct": 100.0,
+      "mean_buffer_days_hit": 14.5,
+      "p95_buffer_days_hit": 18.7
+    },
+    "Compound Shock (Yield + Delay)": {
+      "mean_rev_at_risk_musd": 142.6,
+      "p95_rev_at_risk_musd": 547.7,
+      "mean_fill_rate_pct": 98.47,
+      "p05_fill_rate_pct": 94.11,
+      "mean_buffer_days_hit": 20.2,
+      "p95_buffer_days_hit": 25.4
+    }
+  }
+}
